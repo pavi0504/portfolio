@@ -1,114 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            /* internal css */
-            padding: 0;
-            box-sizing: 0;
-        }
-
-        nav {
-            text-align: center;
-            margin-top: 20px;
-
-
-        }
-
-        a {
-            margin-right: 20px;
-            text-decoration: none;
-            color: rgba(7, 1, 1, 0.816);
-        }
-
-        header {
-            background-color: rgb(42, 118, 165);
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        section {
-            border: 1px solid black;
-            background-color: rgb(178, 205, 213);
-            border-radius: 20px;
-            margin-top: 20px;
-            padding: 20px;
-            width: 50%;
-            margin: auto;
-            margin-bottom: 20px;
-
-
-        }
-
-        footer {
-            background-color: black;
-            text-align: center;
-            color: aliceblue;
-            padding: 1oo%;
-        }
-
-        ul {
-            margin-left: 20px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pavithra D – Software Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9fb;--surface:#fff;--ink:#14213d;--muted:#55627a;--line:#dde4ec;--accent:#0f766e;--accent-ink:#fff;--tint:#e3f4f1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1623;--surface:#152133;--ink:#e8eef7;--muted:#9aa8bd;--line:#26354b;--accent:#4fd1c0;--accent-ink:#0e1623;--tint:#17323a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1623;--surface:#152133;--ink:#e8eef7;--muted:#9aa8bd;--line:#26354b;--accent:#4fd1c0;--accent-ink:#0e1623;--tint:#17323a}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:18px}
+.links{display:flex;gap:26px;font-weight:600;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--accent)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);cursor:pointer}
+section{padding:84px 0 0}
+h2{font-size:30px;line-height:1.2;margin:0 0 28px;letter-spacing:-.01em}
+.hero{padding-top:72px}
+.hello{color:var(--accent);font-weight:700;margin:0 0 12px}
+h1{font-size:clamp(46px,9vw,92px);line-height:1;letter-spacing:-.035em;margin:0;font-weight:800;animation:rise .7s ease both}
+.role{font-size:clamp(20px,3vw,26px);font-weight:600;color:var(--muted);margin:18px 0 18px}
+.lead{max-width:60ch;color:var(--muted);font-size:18px;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;border:1.5px solid var(--accent);transition:background .2s,color .2s}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{opacity:.9}
+.btn.sec{color:var(--accent)}
+.btn.sec:hover{background:var(--tint)}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.ic{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);transition:color .2s,border-color .2s}
+.ic:hover{color:var(--accent);border-color:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted)}
+.stats b{display:block;color:var(--ink);font-size:20px}
+.about{max-width:68ch;color:var(--muted);font-size:17px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{margin:0 0 12px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tag{background:var(--tint);color:var(--accent);font-size:13.5px;font-weight:600;padding:4px 12px;border-radius:999px}
+.tl{border-left:2px solid var(--line);margin:0;padding:0 0 0 28px;list-style:none}
+.tl li{position:relative;padding-bottom:28px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-36px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl h3{margin:0;font-size:18px}
+.tl .meta{color:var(--muted);font-size:14.5px;margin:2px 0 0}
+.tl .score{display:inline-block;margin-top:6px;font-weight:700;color:var(--accent)}
+.proj{display:flex;flex-direction:column;gap:14px}
+.proj h3{font-size:20px;margin:0}
+.proj ul.f{margin:0;padding-left:18px;color:var(--muted)}
+.proj ul.f li{margin-bottom:6px}
+.proj .btn{align-self:flex-start;padding:9px 16px;font-size:14.5px;margin-top:auto}
+.cgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cc{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .2s}
+a.cc:hover{border-color:var(--accent)}
+.cc .ic{flex:none;border-radius:12px;background:var(--tint);color:var(--accent);border:0}
+.cc small{display:block;color:var(--muted);font-size:13.5px}
+.cc span{font-weight:700;overflow-wrap:anywhere}
+footer{margin-top:84px;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer .socials .ic{width:38px;height:38px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media (max-width:720px){
+.burger{display:block}
+.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px}
+.links.open{display:flex}
+.links a{padding:12px 0}
+section{padding-top:64px}
+}
+</style>
 </head>
-
 <body>
-    <header>
-        <h1 style="color: rgb(1, 8, 15); text-align: center;">PAVITHRA DHANDAPANI </h1>
-        <nav> <a href="">ABOUT ME</a>
-            <a href="">SKILL</a></a>
-            <a href="">EXPERIENCE</a>
-            <a href="">CONTACT</a>
-        </nav>
-    </header>
-    <section>
-        <h3>ABOUT ME</h3>
-        <p>I am pavithra , completed MCA from SRM university and completed BSC from ethiraj college.</p>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const { useState } = React;
+const html = htm.bind(React.createElement);
 
-    </section>
+/* ---------- Edit your details here ---------- */
+const DATA = {
+  name: "Pavithra D",
+  role: "Aspiring Software Developer",
+  email: "pavithradhandapani05@gmail.com",
+  phone: "+91 9080229374",
+  whatsapp: "https://wa.me/919080229374",
+  location: "Chennai, Tamil Nadu",
+  linkedin: "https://www.linkedin.com/in/pavithradhandapani",
+  github: "https://github.com/pavi0504",
+  intro: "MCA graduate who builds full-stack web applications with React, SQL and REST APIs.",
+  about: [
+    "I’m an MCA graduate from SRM Institute of Science and Technology with a CGPA of 9.2. I enjoy turning real business problems into working software, from front-end screens to the database behind them.",
+    "I have built an HR management system and an IT helpdesk ticketing system. I’m now looking for a Software Developer role where I can contribute to real projects and keep learning."
+  ],
+  stats: [["9.2","MCA CGPA"],["2","Full-stack projects"],["AWS","Cloud Foundations"]],
+  skills: [
+    ["Languages", ["Python","JavaScript","HTML","CSS"]],
+    ["Framework", ["React"]],
+    ["Database", ["SQL","MySQL"]],
+    ["Tools", ["Git","GitHub","WordPress"]]
+  ],
+  experience: [
+    { title:"Web Development Intern", org:"Skilled Tuned", period:"Dec 2025 – Mar 2026" },
+    { title:"Web Development Intern", org:"DLK Technologies", period:"May 2023 – Jul 2025" }
+  ],
+  projects: [
+    { title:"HRMS – Human Resource Management System",
+      points:["Cross-platform app for employee management, recruitment, attendance, leave and payroll.","Attendance tracking, leave management, payroll processing and salary slip generation.","Direct and group chat, meeting scheduling, announcements and task tracking."],
+      tags:["React","JavaScript","SQL"] },
+    { title:"IT Helpdesk – Ticket Management System",
+      points:["Role-based authentication and authorization for Admin, Support Agent and Employee.","Ticket creation, priority assignment, status tracking and agent allocation.","RESTful APIs with MySQL for users, ticket records and resolution history."],
+      tags:["React","REST APIs","MySQL"] }
+  ],
+  education: [
+    { school:"SRM Institute of Science and Technology", degree:"MCA (Computer Application)", score:"CGPA 9.2", when:"May 2026" },
+    { school:"Ethiraj College for Women", degree:"B.Sc (Computer Application)", score:"CGPA 7.2", when:"May 2024" },
+    { school:"Adarsh Vidhyalaya Higher Secondary School", degree:"Higher Secondary Certificate", score:"81%", when:"May 2021" },
+    { school:"Sri Sarada Secondary School", degree:"Secondary School Certificate", score:"71%", when:"May 2019" }
+  ],
+  certs: ["Cloud Foundations (Amazon Web Services)","Java Full Stack Development Certification"]
+};
 
+/* ---------- Icons ---------- */
+const P = {
+  mail:"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm18 2-10 7L2 6",
+  pin:"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+  github:"M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.900 1S18.700.6 16 2.500a13.400 13.400 0 0 0-7 0C6.300.6 5.100 1 5.100 1A5 5 0 0 0 5 4.800 5.400 5.400 0 0 0 3.500 8.500c0 5.500 3.300 6.700 6.400 7a3.400 3.400 0 0 0-1 2.600V22",
+  linkedin:"M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  phone:"M21 11.500a8.400 8.400 0 0 1-12.400 7.400L3 20.500l1.600-5.400A8.400 8.400 0 1 1 21 11.500z",
+  menu:"M3 6h18M3 12h18M3 18h18",
+  x:"M18 6 6 18M6 6l12 12"
+};
+const Icon = ({ n, s = 20 }) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${P[n]}/></svg>`;
 
+const ext = { target:"_blank", rel:"noopener noreferrer" };
+const Socials = () => html`<div class="socials">
+  <a class="ic" href=${DATA.whatsapp} ...${ext} aria-label="Chat on WhatsApp"><${Icon} n="phone"/></a>
+  <a class="ic" href=${"mailto:" + DATA.email} aria-label="Send an email"><${Icon} n="mail"/></a>
+  <a class="ic" href=${DATA.linkedin} ...${ext} aria-label="LinkedIn profile"><${Icon} n="linkedin"/></a>
+  <a class="ic" href=${DATA.github} ...${ext} aria-label="GitHub profile"><${Icon} n="github"/></a>
+</div>`;
 
+const NAV = [["about","About"],["skills","Skills"],["experience","Experience"],["projects","Projects"],["education","Education"],["contact","Contact"]];
 
-    <section>
-        <h3>SKILL</h3>
-        <P>
-        <ul type="*">
-            <li>Java</li>
-            <li>Pyhton</li>
-            <li>SQL</li>
+function Navbar() {
+  const [open, setOpen] = useState(false);
+  return html`<nav aria-label="Main"><div class="wrap">
+    <a class="logo" href="#top">Pavithra D</a>
+    <div class=${"links" + (open ? " open" : "")}>
+      ${NAV.map(([id, t]) => html`<a key=${id} href=${"#" + id} onClick=${() => setOpen(false)}>${t}</a>`)}
+    </div>
+    <button class="burger" aria-label=${open ? "Close menu" : "Open menu"} aria-expanded=${open} onClick=${() => setOpen(!open)}><${Icon} n=${open ? "x" : "menu"}/></button>
+  </div></nav>`;
+}
 
-        </ul>
-        </P>
-    </section>
-    <section>
-        <h3>EXPERIENCE</h3>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat nesciunt suscipit ut vitae, maiores dolorem
-            aperiam similique eum molestias! Iure, odit! Quibusdam eaque quaerat ab vitae nisi in recusandae corporis.
-        </p>
-    </section>
-    <section>
-        <H3>CONTACT</H3>
-        <P>
-            Number:9080229374 </P>
-        <p> mail: pavi90@gmail.com
-        </P>
-    </section>
+const Hero = () => html`<header class="wrap hero" id="top">
+  <p class="hello">Hi, I’m</p>
+  <h1>${DATA.name}</h1>
+  <p class="role">${DATA.role} · MCA Graduate</p>
+  <p class="lead">${DATA.intro}</p>
+  <div class="btns">
+    <a class="btn pri" href="#contact">Contact me</a>
+    <a class="btn sec" href="#projects">View projects</a>
+  </div>
+  <${Socials}/>
+</header>`;
 
-    <footer>
+const Section = ({ id, title, children }) => html`<section id=${id}><div class="wrap"><h2>${title}</h2>${children}</div></section>`;
 
-        <p>&copy; pavithra dhandapani</p>
+const About = () => html`<${Section} id="about" title="About me">
+  ${DATA.about.map((p, i) => html`<p class="about" key=${i}>${p}</p>`)}
+<//>`;
 
-    </footer>
+const Skills = () => html`<${Section} id="skills" title="Skills">
+  <div class="grid">${DATA.skills.map(([g, items]) => html`<div class="card" key=${g}>
+    <h3>${g}</h3><ul class="tags">${items.map(i => html`<li class="tag" key=${i}>${i}</li>`)}</ul></div>`)}</div>
+<//>`;
 
+const Experience = () => html`<${Section} id="experience" title="Experience">
+  <ol class="tl">${DATA.experience.map(e => html`<li key=${e.title}>
+    <h3>${e.title}</h3><p class="meta">${e.org} · ${e.period}</p></li>`)}</ol>
+<//>`;
 
+const Projects = () => html`<${Section} id="projects" title="Projects">
+  <div class="grid" style=${{ gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}>
+    ${DATA.projects.map(p => html`<article class="card proj" key=${p.title}>
+      <h3>${p.title}</h3>
+      <ul class="f">${p.points.map((x, i) => html`<li key=${i}>${x}</li>`)}</ul>
+    </article>`)}
+  </div>
+<//>`;
 
+const Education = () => html`<${Section} id="education" title="Education">
+  <ol class="tl">${DATA.education.map(e => html`<li key=${e.school}>
+    <h3>${e.school}</h3><p class="meta">${e.degree} · ${e.when}</p><span class="score">${e.score}</span></li>`)}</ol>
+  <h2 style=${{ marginTop: "56px" }}>Certifications</h2>
+  <ul class="tags">${DATA.certs.map(c => html`<li class="tag" key=${c} style=${{ fontSize: "15px", padding: "8px 16px" }}>${c}</li>`)}</ul>
+<//>`;
+
+const Item = ({ icon, label, value, href, external }) => {
+  const inner = html`<span class="ic"><${Icon} n=${icon}/></span><div><small>${label}</small><span>${value}</span></div>`;
+  return href
+    ? html`<a class="cc" href=${href} ...${external ? ext : {}}>${inner}</a>`
+    : html`<div class="cc">${inner}</div>`;
+};
+
+const Contact = () => html`<${Section} id="contact" title="Get in touch">
+  <p class="about" style=${{ marginTop: "-12px", marginBottom: "24px" }}>I’m open to Software Developer roles. Tap the phone number to start a WhatsApp chat, or the email to open your mail app.</p>
+  <div class="cgrid">
+    <${Item} icon="phone" label="WhatsApp" value=${DATA.phone} href=${DATA.whatsapp} external=${true}/>
+    <${Item} icon="mail" label="Email" value=${DATA.email} href=${"mailto:" + DATA.email}/>
+    <${Item} icon="linkedin" label="LinkedIn" value="pavithradhandapani" href=${DATA.linkedin} external=${true}/>
+    <${Item} icon="github" label="GitHub" value="pavi0504" href=${DATA.github} external=${true}/>
+    <${Item} icon="pin" label="Location" value=${DATA.location}/>
+  </div>
+<//>`;
+
+const Footer = () => html`<footer><div class="wrap">
+  <span>© 2026 ${DATA.name}</span><${Socials}/></div></footer>`;
+
+const App = () => html`<${React.Fragment}>
+  <${Navbar}/><main><${Hero}/><${About}/><${Skills}/><${Experience}/><${Projects}/><${Education}/><${Contact}/></main><${Footer}/>
+<//>`;
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
 </body>
-
 </html>
